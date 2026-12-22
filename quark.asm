@@ -1,5 +1,25 @@
-; quark-lisp: a very tiny lisp
+; quark-lisp --- a very tiny lisp
+; Copyright © 2026 0xhenrique <unsubstantiate@proton.me>
 ;
+; This file is part of quark-lisp.
+;
+; quark-lisp is free software; you can redistribute it and/or modify it
+; under the terms of the GNU General Public License as published by
+; the Free Software Foundation; either version 3 of the License, or (at
+; your option) any later version.
+;
+; quark-lisp is distributed in the hope that it will be useful, but
+; WITHOUT ANY WARRANTY; without even the implied warranty of
+; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+; GNU General Public License for more details.
+;
+; You should have received a copy of the GNU General Public License
+; along with quark-lisp.  If not, see <https://www.gnu.org/licenses/>.
+;
+; Credits: the language and the idea of a lisp in a boot sector come from
+; SectorLISP, by Justine Tunney, Alain Greppin and contributors
+; <https://github.com/jart/sectorlisp>. The evaluator is John McCarthy's.
+
 ; memory, everything at segment 07C0
 ;   0000  us. "NIL" sits at address 0, so NIL = 0
 ;   End   symbols, thrown away at every prompt
