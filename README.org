@@ -1,0 +1,35 @@
+#+title: quark-lisp
+
+Lisp in a boot sector, written in 8086 assembly. Implementing the same
+language as [[https://github.com/jart/sectorlisp][SectorLISP]]. It can also run John McCarthy's meta-circular
+evaluator (=test/lisp.lisp=).
+
+The code and data take 384 bytes.
+
+* How to use
+
+#+begin_src sh
+guix shell nasm make qemu-minimal -- make run    # quit with Ctrl-A X
+guix shell nasm make qemu-minimal -- make test   # type test/lisp.lisp into it
+#+end_src
+
+=make test T=eval10= does the same with another file from =test/=.
+
+* Differences from SectorLISP
+
+- Variables live on the machine stack instead of in a list.
+- Symbols are forgotten at every prompt, though repeated ones take up space each
+  time they are typed.
+- Long lists run out of memory sooner.
+- The garbage collector copies twice instead of fixing up pointers.
+- Reading is slower.
+- =COND= with no true clause hangs.
+- Invalid programs can fail in different ways.
+- No partition table, so some machines may not boot it from USB.
+
+Haven't tried on real hardware, only in emulators.
+
+* Credits
+
+The idea and the programs in =test/= come from SectorLISP. Their license is in
+=test/LICENSE=.
